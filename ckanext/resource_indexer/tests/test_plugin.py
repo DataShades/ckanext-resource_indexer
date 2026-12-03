@@ -103,6 +103,18 @@ class TestPlainIndexer:
         result = helpers.call_action("package_search", q="newer will be here")
         assert result["count"] == 0
 
+    @pytest.mark.ckan_config(config.CONFIG_INDEXABLE_FORMATS, "txt")
+    @pytest.mark.ckan_config(config.CONFIG_UPLOAD_URL_TYPES, "upload stored")
+    def test_upload_url_types_can_be_extended(self, create_with_upload, package):
+        """The stored file of a resource with a listed url type is indexed as an upload."""
+        resource = create_with_upload(
+            "hello world", "file.txt", format="txt", package_id=package["id"]
+        )
+        helpers.call_action("resource_patch", id=resource["id"], url_type="stored")
+
+        result = helpers.call_action("package_search", q="hello world")
+        assert result["count"] == 1
+
 
 @pytest.mark.usefixtures("with_plugins", "clean_db", "clean_index")
 @pytest.mark.ckan_config("ckan.plugins", "resource_indexer pdf_resource_indexer")
