@@ -30,6 +30,9 @@ DEFAULT_PLAIN_MAX_READ = 0
 CONFIG_ALLOW_REMOTE ="ckanext.resource_indexer.allow_remote"
 DEFAULT_ALLOW_REMOTE = False
 
+CONFIG_UPLOAD_URL_TYPES = "ckanext.resource_indexer.upload_url_types"
+DEFAULT_UPLOAD_URL_TYPES = ["upload"]
+
 CONFIG_REMOTE_TIMEOUT = "ckanext.resource_indexer.remote_timeout"
 DEFAULT_REMOTE_TIMEOUT = 2
 
@@ -73,6 +76,11 @@ def plain_formats() -> Container[str]:
 
 def allow_remote() -> bool:
     return tk.asbool(tk.config.get(CONFIG_ALLOW_REMOTE, DEFAULT_ALLOW_REMOTE))
+
+
+def upload_url_types() -> Collection[str]:
+    """Resource url types whose file is read from the storage, like uploads."""
+    return tk.aslist(tk.config.get(CONFIG_UPLOAD_URL_TYPES, DEFAULT_UPLOAD_URL_TYPES))
 
 
 def max_remote_size() -> int:

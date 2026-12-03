@@ -38,6 +38,11 @@ indexers](#indexers). The following formats are supported out of the box:
 # (optional, default: false).
 ckanext.resource_indexer.allow_remote = 1
 
+# Resource url types whose file is read from the storage, like uploaded files.
+# Other url types are treated as remote links
+# (optional, default: upload).
+ckanext.resource_indexer.upload_url_types = upload
+
 # Tiemeout for the attempt to download remote file
 # (optional, default: 2).
 ckanext.resource_indexer.remote_timeout = 10
